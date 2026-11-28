@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stitchway for Designers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm and brief, to one indie designer: "built with you, for you"; nothing built yet
+   IDEA a yarn-shop leaflet handed across the counter: cover, a small gift, promises, what you get, a one-minute reply card
+   PICTURE before/after on the cover: a crowded PDF page becomes one clear round on a phone, four numbered callouts
+   COLOUR plum cover, white pages, marigold marks the one thing that matters on every mock
+   TYPE Young Serif + Inter
+   LAYOUT cover: words left, before/after right; gift as a full-width pink card; promises as short rows; four mocks; reply card */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141016);--ink:light-dark(#1b1320,#f2ecf4);--mute:light-dark(#62566a,#b6aabd);--plum:#5b2a6e;--plumk:light-dark(#5b2a6e,#d2a8e2);--gold:#e8a317;--pink:light-dark(#fbe6ee,#2e1b27);--line:light-dark(#e6dfe9,#33283a);--card:light-dark(#faf7fb,#1c1620)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,54px)}
+h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:6px}
+h3{font-size:19px}
+p{margin:.4em 0}
+ul{margin:0;padding:0;list-style:none}
+.band{padding:clamp(28px,4.5vw,60px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.lead{color:var(--mute);margin-bottom:18px}
+/* cover */
+.cover{background:var(--plum);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:center}
+.hi{font:600 15px Inter,sans-serif;color:#f6d9a0;margin-bottom:10px}
+.ticks{margin-top:18px;display:grid;gap:8px}
+.ticks li{display:flex;gap:10px;font-size:17px;color:#f3e8f7}
+.ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 5px var(--plum)}
+.flag{display:inline-block;margin-top:20px;font-size:14px;background:#ffffff1a;border-radius:99px;padding:6px 14px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.pdf{background:#fff;border-radius:6px;padding:14px 12px;color:#777;font-size:9.5px;line-height:1.5;box-shadow:0 10px 24px -12px #000;transform:rotate(-3deg)}
+.pdf b{color:#333;font-size:11px;display:block;margin-bottom:4px}
+.pdf .hl{background:#fde7a7;color:#333}
+.pdf small{display:block;color:#c0392b;margin-top:8px;font-size:11px;font-weight:600}
+.arrow{font:700 26px Inter,sans-serif;color:var(--gold)}
+.cap{font-size:12px;color:#e3d2ea;text-align:center;margin-top:8px}
+/* phone */
+.phone{position:relative;width:100%;max-width:260px;margin:0 auto;aspect-ratio:9/18.6;border-radius:34px;background:#111;padding:8px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.scr{height:100%;border-radius:27px;background:#fff;color:#1b1320;overflow:hidden;display:flex;flex-direction:column;font-size:12px}
+.sb{display:flex;justify-content:space-between;padding:9px 16px 3px;font-weight:600;font-size:11px}
+.top{padding:6px 14px 9px;border-bottom:1px solid #eee;position:relative}
+.top b{display:block;font-size:14px}
+.cred{font-size:11px;color:#5b2a6e;font-weight:600}
+.ok{display:inline-block;background:#e8f6ee;color:#1f7a4d;border-radius:99px;padding:1px 7px;font-size:10px;font-weight:700;margin-left:3px}
+.steps{padding:9px 14px;flex:1;display:flex;flex-direction:column;gap:7px;position:relative}
+.dim{color:#a59aab;font-size:11px}
+.now{background:#fff7e6;border:2px solid var(--gold);border-radius:12px;padding:9px 11px;font-size:15px;line-height:1.35;font-weight:600;position:relative}
+.now small{display:block;font-size:10px;color:#8a6a10;font-weight:700;margin-bottom:2px}
+.chip{display:inline-block;align-self:flex-start;background:#f0eaf3;color:#5b2a6e;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:600}
+.cnt{display:flex;align-items:center;gap:8px;padding:9px 14px 14px;position:relative}
+.cnt .n{font:700 26px Inter,sans-serif;margin-right:auto}
+.btn{border-radius:12px;padding:10px 0;text-align:center;font-weight:700;font-size:12px}
+.done{width:110px;background:var(--plum);color:#fff}
+.und{width:44px;background:#f0eaf3;color:#5b2a6e}
+.ph{border-radius:10px;background:linear-gradient(135deg,#f3c6d6,#e8a317);display:flex;align-items:flex-end;padding:6px 8px;color:#1b1320;font-size:10px;font-weight:600}
+.ring{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:10px}
+.pin{position:absolute;z-index:2;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1b1320;font:700 12px/22px Inter,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:14px;font-size:14px;color:#f3e8f7}
+.legend li{display:flex;gap:8px;align-items:flex-start}
+.legend i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#1b1320;font:700 11px/20px Inter,sans-serif;font-style:normal;text-align:center}
+/* gift */
+.gift{background:var(--pink);border-radius:16px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px}
+.tag{display:inline-block;font:700 12px Inter,sans-serif;background:var(--gold);color:#1b1320;border-radius:99px;padding:3px 10px;margin-bottom:10px}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:4px 10px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--plumk) 22%,transparent)}
+.qrow b{font-size:15px}
+.qrow .c{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;white-space:nowrap}
+.qrow .bar{grid-column:1/-1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--plumk) 12%,transparent)}
+.qrow .bar span{display:block;height:100%;border-radius:3px;background:var(--plumk)}
+.qrow em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--mute)}
+.src{font-size:12px;color:var(--mute);margin-top:8px}
+.link{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:14px}
+/* promises */
+.prom{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}
+.prom li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.prom b{display:block;font-size:16px}
+.prom span{font-size:14px;color:var(--mute)}
+/* mocks */
+.mocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.mock .phone{max-width:220px;border-radius:28px;padding:7px}
+.mock .scr{border-radius:22px;font-size:11px}
+.mock h3{margin-top:14px}
+.mock p{font-size:14px;color:var(--mute);margin:2px 0 0}
+.listing{padding:11px;display:flex;flex-direction:column;gap:7px}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #5b2a6e;color:#5b2a6e;background:#fff;border-radius:99px;padding:4px 10px;font-weight:700;font-size:10.5px;align-self:flex-start}
+.price{font-weight:700;font-size:14px}
+.dash{padding:9px 12px;display:flex;flex-direction:column;gap:7px}
+.drow{font-size:10.5px;padding:6px;border-radius:8px}
+.drow b{font-size:11.5px}
+.mbar{height:8px;border-radius:4px;background:#f0eaf3;overflow:hidden;margin-top:3px}
+.mbar span{display:block;height:100%;background:var(--gold)}
+.free{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.free span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px}
+.free b{color:var(--plumk)}
+/* form */
+.reply{background:var(--plum);color:#fff}
+.card{background:var(--bg);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,34px);max-width:760px;margin:0 auto;box-shadow:0 24px 50px -30px #000}
+.prog{height:6px;border-radius:3px;background:var(--line);margin:14px 0 6px;overflow:hidden}
+.prog span{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.q{padding:16px 0;border-top:1px solid var(--line)}
+.q>b{display:block;font-size:16px;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.opt:hover{border-color:var(--plumk)}
+.opt[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.opt:focus-visible,.send:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.more{display:none;margin-top:10px}
+.more.on{display:block}
+textarea,input[type=text],input[type=email]{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.send{min-height:52px;padding:0 28px;border:0;border-radius:99px;background:var(--gold);color:#1b1320;font:700 17px Inter,sans-serif;cursor:pointer}
+.send:disabled{opacity:.5;cursor:default}
+.small{font-size:13px;color:var(--mute)}
+.cons{display:none;gap:10px;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}
+.cons.on{display:flex}
+.cons input{width:20px;height:20px;accent-color:var(--plum)}
+.thanks{display:none;text-align:center;padding:20px 0}
+.thanks.on{display:block}
+.thanks .big{font:400 clamp(28px,4vw,38px)/1.1 "Young Serif",serif;margin:10px 0}
+.yarn{width:84px;height:84px;margin:0 auto}
+.who{font-size:14px;color:#e3d2ea;text-align:center;margin-top:18px}
+@media(prefers-reduced-motion:no-preference){.thanks.on .yarn{animation:roll 1.2s ease-out}}
+@keyframes roll{from{transform:translateX(-60px) rotate(-200deg);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:980px){.mocks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero,.gift{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){.mocks{grid-template-columns:minmax(0,1fr)}.ba{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);text-align:center}.pdf{max-width:220px;margin:0 auto}.legend{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="cover band"><div class="wrap hero">
+<div>
+<div class="hi" id="hello">Hi, a note for you</div>
+<h1>A pattern app built with designers, for designers.</h1>
+<ul class="ticks">
+<li>Makers follow the PDF they bought from you, one row at a time.</li>
+<li>Your words, your name, your shop on every screen.</li>
+<li>You set the rules before we build anything.</li>
+</ul>
+<span class="flag">Nothing is built yet. Your answer can change it, or stop it.</span>
+</div>
+<div>
+<div class="ba">
+<div><div class="pdf" aria-hidden="true"><b>Cosy Beanie · page 3 of 9</b>Rnd 11: *sc 5, inc* around (42). Rnd 12–13: sc in each st around (42). <span class="hl">Rnd 14: *sc 6, inc* around (48).</span> Rnd 15: sc around (48). Size L only: rnd 16: *sc 7, inc* around (54)… Rnd 17–20: sc around. Note: for sizes M and L continue… Brim: ch 1, *fpdc, bpdc* around…<small>Where was I?</small></div><div class="cap">Today: a PDF on a phone</div></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div>
+<div class="phone" role="img" aria-label="Stitchway step view: round 14 of a sample pattern, with the designer's name and a counter">
+<div class="scr">
+<div class="sb"><span>9:41</span><span>82%</span></div>
+<div class="top"><span class="pin" style="right:8px;top:6px">2</span><b>Cosy Beanie</b><span class="cred">by Your Name Designs</span> <span class="ok">✓ Approved</span></div>
+<div class="steps">
+<div class="dim">Rnd 13: sc in each st around (42)</div>
+<div class="now"><span class="pin" style="right:-10px;top:-10px">1</span><small>ROUND 14 OF 32 · SIZE M</small>*Sc 6, inc* around (48)</div>
+<div class="dim">Rnd 15: sc in each st around (48)</div>
+<span class="chip" style="position:relative">▶ Your video: invisible increase<span class="pin" style="right:-28px;top:-2px">3</span></span>
+</div>
+<div class="cnt"><span class="pin" style="left:6px;top:-12px">4</span><span class="n">31</span><span class="btn und">−1</span><span class="btn done">Next row</span></div>
+</div></div>
+<div class="cap">With Stitchway</div>
+</div>
+</div>
+<ul class="legend">
+<li><i>1</i>One row at a time, in your exact words</li>
+<li><i>2</i>Your name and shop, always</li>
+<li><i>3</i>Your own photos and videos on tricky rows</li>
+<li><i>4</i>A counter, so nobody loses their place</li>
+</ul>
+</div>
+</div></header>
+
+<section class="band" id="giftband"><div class="wrap">
+<div class="gift">
+<div>
+<span class="tag">A small gift for you</span>
+<h2 id="giftTitle">What your viewers ask most</h2>
+<p class="lead" id="giftLead">We read the public comments on your tutorials and grouped the questions.</p>
+<div class="link"><b>Why we made this:</b> Stitchway would show you the same thing <b>for every row of your patterns</b>: where makers pause, undo or give up. Anonymous, and only from makers who agree.</div>
+</div>
+<div><div id="qs"></div><div class="src" id="giftSrc"></div></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Our promises to you</h2>
+<p class="lead">A draft Designer Charter. You help write the final one.</p>
+<ul class="prom">
+<li><b>Stays on the maker's phone</b><span>Never uploaded to our servers.</span></li>
+<li><b>No sharing, no exporting</b><span>Only the buyer can open it.</span></li>
+<li><b>Free patterns stay on your site</b><span>Your ads and links stay. We only add a counter on top.</span></li>
+<li><b>No AI training, no rewriting</b><span>Your exact words, split into rows on the phone.</span></li>
+<li><b>Your name and shop everywhere</b><span>On every screen and every shared project.</span></li>
+<li><b>You can say no</b><span>Block your patterns in one step. Takedowns within 48 hours.</span></li>
+<li><b>You're asked first</b><span>No change that touches your patterns without founding designers.</span></li>
+</ul>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>What you get</h2>
+<p class="lead">Mock-ups with a sample pattern. The gold marks show what matters.</p>
+<div class="mocks">
+<div class="mock"><div class="phone"><div class="scr">
+<div class="sb"><span>9:41</span><span>82%</span></div>
+<div class="top"><b>Cosy Beanie</b><span class="cred">Your Name Designs</span> <span class="ok ring">✓ Approved</span></div>
+<div class="steps"><div class="ph ring" style="height:86px">Your photo of round 14</div><div class="now" style="font-size:12.5px"><small>ROUND 14</small>*Sc 6, inc* around (48)</div><span class="chip ring">▶ Your video</span><span class="chip">More from Your Name Designs →</span></div>
+</div></div><h3>Your version, approved</h3><p>Check the split. Add a photo or video to tricky rows.</p></div>
+
+<div class="mock"><div class="phone"><div class="scr">
+<div class="sb"><span>9:41</span><span>82%</span></div>
+<div class="listing"><div class="ph" style="height:120px">Your listing photo</div><b style="font-size:13px">Cosy Beanie · crochet PDF</b><div class="price">$6.00 · sold by you</div><span class="badge ring">● Works step-by-step in Stitchway</span></div>
+</div></div><h3>A badge for your listing</h3><p>Like "Available on Kindle". Makers still buy from you.</p></div>
+
+<div class="mock"><div class="phone"><div class="scr">
+<div class="sb"><span>9:41</span><span>82%</span></div>
+<div class="dash"><b style="font-size:13px">Cosy Beanie · 48 makers</b><span style="font-size:10.5px;color:#62566a">31 making now · 12 finished</span>
+<div class="drow ring"><b>Round 14</b> · 33% paused here<div class="mbar"><span style="width:33%"></span></div></div>
+<div class="drow"><b>Round 22</b> · 18% paused<div class="mbar"><span style="width:18%"></span></div></div>
+<div class="drow"><b>Ear flap, row 3</b> · 9%<div class="mbar"><span style="width:9%"></span></div></div>
+<span style="font-size:10px;color:#62566a">No names. Shown from 10+ makers.</span></div>
+</div></div><h3>Where makers get stuck</h3><p>Fix the confusing row before the emails arrive.</p></div>
+
+<div class="mock"><div class="phone"><div class="scr" style="background:linear-gradient(#fbe6ee,#fff)">
+<div class="sb"><span>9:41</span><span>82%</span></div>
+<div class="listing"><div class="ph" style="height:160px">A maker's finished beanie</div><b style="font-size:13px">My first beanie!</b><span class="cred ring" style="padding:2px 4px">Pattern by Your Name Designs</span><span class="badge ring">Buy this pattern →</span></div>
+</div></div><h3>Credit on every share</h3><p>Finished projects link back to your shop.</p></div>
+</div>
+<div class="free"><span><b>Free</b> Pro for you</span><span><b>Free</b> month for your followers</span><span><b>Free</b> to follow your patterns</span><span><b>Auto-fill</b> for setup, on your phone</span></div>
+</div></section>
+
+<section class="reply band" id="reply"><div class="wrap">
+<div class="card">
+<form id="f" novalidate>
+<h2>Tell us in one minute</h2>
+<p class="small">Six taps. Notes are optional.</p>
+<div class="prog" aria-hidden="true"><span id="pg"></span></div>
+<div id="qbox"></div>
+<div class="q"><b>Anything else, or anything that would make you say no?</b><textarea id="note" placeholder="Optional"></textarea></div>
+<div class="q"><b>Where can we reply? <span class="small">(optional)</span></b><input type="email" id="email" autocomplete="email" placeholder="you@yourshop.com"><label class="cons" id="consL"><input type="checkbox" id="cons"> OK to email me back about Stitchway</label></div>
+<div class="foot"><button class="send" id="send" type="submit" disabled>Send my answers</button><span class="small" id="st" aria-live="polite">Pick at least one answer.</span></div>
+</form>
+<div class="thanks" id="ty" aria-live="polite">
+<svg class="yarn" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="#e8a317"/><path d="M14 36c18-8 38-6 56 6M12 48c20-10 42-8 58 4M20 24c14-4 30-2 44 8M26 66c12-8 26-10 40-6" stroke="#5b2a6e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M72 58c6 4 8 10 4 16" stroke="#e8a317" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+<div class="big">Thank you. You just shaped Stitchway.</div>
+<p id="tyMsg">We read every answer ourselves, and we'll write back.</p>
+</div>
+</div>
+<p class="who">Umut · Soulware, a small studio with five apps on the App Store · umut@soulware.app<br>Your answers are used only to shape Stitchway. <a href="/w/privacy/" style="color:#f6d9a0">Privacy</a> · "Stitchway" is a working name. The sample pattern and numbers are illustrations.</p>
+</div></section>
+
+<script>
+{
+/* Per-designer settings. ENDPOINT stays empty in the preview; set it when hosted. */
+const CFG={
+ "designer": "Toni",
+ "shop": "TL Yarn Crafts",
+ "slug": "tl-yarn-crafts",
+ "endpoint": "https://script.google.com/macros/s/AKfycbyPdhpMybNtwHIBHgEerOoqGX9SuIGEhrGvCyVYwD6hKMWjfoDvMHo8T69xyrlbgqip/exec",
+ "giftSource": "From 54 reader questions in public comments on 3 of your blog posts (Holiday Sampler, Pilson, Snowy Sampler), read in November 2026. No usernames.",
+ "gift": [
+  {
+   "q": "Where's the video, link or update?",
+   "n": 14,
+   "e": "Pilson joining video and hook link, Knit Mesh written steps, sampler videos after the CAL."
+  },
+  {
+   "q": "Will my yarn work?",
+   "n": 12,
+   "e": "Substitutes for the Holiday Sampler (DK, weight 5, budget yarn) and yardage."
+  },
+  {
+   "q": "What size will it be? Is my gauge right?",
+   "n": 8,
+   "e": "Finished blanket and square sizes, stitch counts, blocking."
+  },
+  {
+   "q": "How do I join or put it together?",
+   "n": 8,
+   "e": "Pilson row 1 and the second back loop; sewing sampler squares."
+  },
+  {
+   "q": "Is this too hard? Where do I start?",
+   "n": 4,
+   "e": "Which sampler blocks are easiest, and in what order."
+  },
+  {
+   "q": "Which hook, and why do my edges curl?",
+   "n": 5,
+   "e": "Hook length for Tunisian, broken hook links, curling edges."
+  }
+ ]
+};
+const QS=[
+  {id:"pdf",q:"Makers follow your paid PDFs in Stitchway, under these promises. OK with you?",o:["Yes","Yes, if…","No"],more:[1,2]},
+  {id:"free",q:"Free patterns: your page, your ads, our counter on top. Does that keep your income safe?",o:["Yes","Not sure","No"],more:[1,2]},
+  {id:"badge",q:"Would you add the badge to your listings or PDFs?",o:["Yes","Maybe","No"]},
+  {id:"dash",q:"Is \"where makers get stuck\" useful to you?",o:["Very","A little","Not really"]},
+  {id:"code",q:"Would you share a free-month code with your followers?",o:["Yes","Maybe","No"]},
+  {id:"founding",q:"Be a founding designer, with your name on the Charter?",o:["Yes, count me in","Tell me more","Not now"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('hello').textContent="Hi "+CFG.designer+", a note for you and "+CFG.shop;
+const max=Math.max(...CFG.gift.map(g=>g.n));
+document.getElementById('qs').innerHTML=CFG.gift.map(g=>'<div class="qrow"><b>'+esc(g.q)+'</b><span class="c">'+g.n+'×</span><div class="bar"><span style="width:'+Math.round(g.n/max*100)+'%"></span></div><em>'+esc(g.e)+'</em></div>').join('');
+document.getElementById('giftSrc').textContent=CFG.giftSource;
+document.getElementById('qbox').innerHTML=QS.map((x,i)=>'<div class="q" data-q="'+x.id+'"><b>'+(i+1)+'. '+esc(x.q)+'</b><div class="opts" role="group" aria-label="'+esc(x.q)+'">'+x.o.map((o,j)=>'<button type="button" class="opt" aria-pressed="false" data-j="'+j+'">'+esc(o)+'</button>').join('')+'</div>'+(x.more?'<div class="more"><input type="text" id="m_'+x.id+'" placeholder="What would you need? (optional)"></div>':'')+'</div>').join('');
+const ans={};
+const send=document.getElementById('send'),st=document.getElementById('st'),pg=document.getElementById('pg');
+const em=document.getElementById('email'),cons=document.getElementById('cons'),consL=document.getElementById('consL');
+em.addEventListener('input',()=>consL.classList.toggle('on',em.value.trim().length>0));
+const upd=()=>{const n=Object.keys(ans).length;pg.style.width=Math.round(n/QS.length*100)+'%';send.disabled=n===0;st.textContent=n===0?'Pick at least one answer.':(n<QS.length?n+' of '+QS.length+' answered. Send any time.':'All done. Thank you!')};
+document.getElementById('qbox').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const q=b.closest('.q'),x=QS.find(z=>z.id===q.dataset.q);
+  q.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'));ans[x.id]=x.o[+b.dataset.j];
+  const m=q.querySelector('.more');if(m)m.classList.toggle('on',x.more.includes(+b.dataset.j));upd()});
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();if(!Object.keys(ans).length)return;
+  const data={action:'designer',slug:CFG.slug,designer:CFG.shop,note:document.getElementById('note').value.slice(0,1500),email:(cons.checked?em.value.trim().slice(0,120):''),consent:(cons.checked&&em.value.trim()?'yes':''),page:location.pathname};
+  QS.forEach(x=>{data[x.id]=ans[x.id]||'';const m=document.getElementById('m_'+x.id);if(m&&m.value)data[x.id]+=' · '+m.value.slice(0,300)});
+  send.disabled=true;st.textContent='Sending…';
+  let sent=false;
+  if(CFG.endpoint){try{await fetch(CFG.endpoint,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)});sent=true}catch(err){}}
+  if(!CFG.endpoint){document.getElementById('tyMsg').textContent='Preview only: answers are not sent from this preview copy.'}
+  else if(!sent){send.disabled=false;st.textContent='Could not send. Please try again, or email umut@soulware.app.';return}
+  document.getElementById('f').style.display='none';document.getElementById('ty').classList.add('on')});
+}
+</script>
+</body>
+</html>
