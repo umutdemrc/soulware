@@ -238,6 +238,8 @@ img { max-width: 100%; display: block; }
 .footer__copy { color: var(--muted); font-size: .9rem; margin: 0; }
 .footer__copy a { color: var(--muted); text-decoration: underline; }
 .footer__copy a:hover { color: var(--purple-br); }
+.footer__badges { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
+.footer__badges img { display: block; height: 40px; width: auto; }
 .footer__links { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }
 .footer__links a { color: var(--text2); font-size: .92rem; }
 .footer__links a:hover { color: var(--purple-br); }
