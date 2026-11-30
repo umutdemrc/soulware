@@ -1,0 +1,53 @@
+/* VibeBoard board-ideas pages. Loaded after vibeboard.css; reuses its tokens. */
+.article { max-width: 780px; padding-top: 4px; padding-bottom: 40px; color: var(--text3); }
+.article p, .article li { font-size: 1.06rem; line-height: 1.7; }
+.article :is(p, .ideas li) > a, .article .ideas li a { color: var(--purple-br); text-decoration: underline; text-underline-offset: 2px; }
+.article :is(p, .ideas li) > a:hover { color: var(--pink); }
+.article strong { color: var(--text); }
+.article h2 { color: var(--text); font-size: clamp(1.35rem, 3vw, 1.7rem); letter-spacing: -0.02em; line-height: 1.25; margin: 46px 0 12px; }
+.article h3 { color: var(--text); font-size: 1.08rem; margin: 22px 0 4px; }
+.article__title {
+  font-size: clamp(1.9rem, 5.2vw, 2.9rem); line-height: 1.1; letter-spacing: -0.03em; margin: 8px 0 18px;
+  background: linear-gradient(120deg, var(--logo-a), var(--logo-b));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 0; padding: 0; margin: 6px 0 10px; font-size: .86rem; color: var(--muted); }
+.crumbs li + li::before { content: "›"; margin: 0 8px; color: var(--muted); }
+.article .crumbs a { color: var(--text2); text-decoration: none; }
+.article .crumbs a:hover { color: var(--purple-br); }
+.board { margin: 28px 0 8px; }
+.board img { width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--border); box-shadow: var(--shadow-lg); background: #1d1a29; }
+.board figcaption { margin-top: 14px; padding: 14px 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-size: 1rem; }
+.board__label { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--sticky); margin-bottom: 2px; }
+.board q { quotes: "\201C" "\201D"; }
+.ideas { padding-left: 1.4em; margin: 0; }
+.ideas li { margin: 0 0 12px; padding-left: 4px; }
+.ideas li::marker { color: var(--pink); font-weight: 700; }
+.faq h3 { margin-top: 20px; }
+.faq p { margin-top: 2px; }
+.cta-card {
+  margin: 40px 0 8px; padding: 30px 26px; border-radius: 24px; text-align: center;
+  background: linear-gradient(120deg, rgba(139,92,246,.32), rgba(236,72,153,.28)); border: 1px solid var(--border-str);
+  box-shadow: var(--shadow-lg);
+}
+.article .cta-card h2 { margin: 0 0 8px; }
+.cta-card p { margin: 0 auto 20px; max-width: 520px; color: var(--text3); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 18px 0 8px; }
+.card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); transition: transform .18s ease, border-color .2s ease; }
+.card:hover { transform: translateY(-3px); border-color: var(--border-str); }
+.card img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.card__body { display: flex; flex-direction: column; padding: 12px 14px 14px; gap: 2px; }
+.card__title { color: var(--text); font-weight: 600; font-size: 1rem; }
+.card__line { color: var(--muted); font-size: .9rem; }
+.back { margin-top: 26px; font-size: .98rem; }
+@media (max-width: 640px) {
+  .article { padding-left: 16px; padding-right: 16px; }
+  header.container { padding-left: 16px; padding-right: 16px; }
+  .nav { flex-wrap: nowrap; }
+  .nav .btn { padding: 10px 16px; font-size: .92rem; }
+  .cards { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card__body { padding: 10px 11px 12px; }
+  .card__title { font-size: .93rem; }
+  .card__line { font-size: .82rem; }
+  .cta-card { padding: 26px 18px; }
+}
