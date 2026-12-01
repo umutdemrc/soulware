@@ -23,13 +23,13 @@ window.SoulwareTerms = { render: function (target, C) {
           "Gives the Partner read-only access to the app's revenue dashboard."
         ]],
         ["2. What the Partner does", [
-          "<b>Promotion (the Partner's main commitment):</b> the Partner promotes the app as set out in the Partnership Plan. The Partner chooses the formats and how often to post. Both sides agree them before launch and review them every 3 months.",
-          "Labels every promotional post as the platform and local law require. In Turkey, that means \"Reklam\" or \"Tanıtım\".",
           "Shapes the app idea with Soulware and approves the Partnership Plan.",
+          "<b>Promotion (the Partner's main commitment):</b> the Partner promotes the app as set out in the Partnership Plan. The Partner chooses the formats and how often to post. Both sides agree them before launch and review them every month.",
+          "Labels every promotional post as the platform and local law require. In Turkey, that means \"Reklam\" or \"Tanıtım\".",
           "<b>Content, if the app needs it:</b> when the plan calls for the Partner's own material (for example lessons, programs or voice recordings), the Partner supplies it by the dates in the plan."
         ]],
         ["3. Money", [
-          "<b>Which users are shared:</b> all of the app's users, except users Soulware brings in through its own tracked channels (Soulware's own paid ads, and other partners' links or codes). Soulware pays for those channels and keeps that revenue.",
+          "<b>Which users are shared:</b> every user of the app is shared, with two exceptions: (a) users who come from Soulware's own paid ads, meaning ads Soulware runs and pays for alone, each with its own App Store campaign link; and (b) users who come through another creator's link or code, if Soulware also runs the same app with another partner (those users are shared with that creator instead). Soulware keeps the revenue from (a) because it pays for those ads; the revenue from (b) belongs to that other partnership. Everyone else is shared 50/50 with the Partner: people who come from the Partner's posts, link or code, from App Store search, from word of mouth, and from paid ads both sides approved in writing.",
           "<b>Tracking:</b> each channel gets its own App Store campaign link and offer code. The monthly statement shows revenue by channel.",
           "<b>Net profit</b> = what Apple and Google pay Soulware for the shared users (after their commission, taxes and refunds), minus the app's direct running costs for those users.",
           "<b>Direct running costs</b> = only costs this app causes: AI and API usage, servers and storage, third-party tools used only by this app, and paid ads both sides approved in writing. They are divided between shared and Soulware-channel users in proportion to revenue. Soulware's salaries, development time and general company costs are never deducted.",
@@ -47,7 +47,7 @@ window.SoulwareTerms = { render: function (target, C) {
           "The partnership has no fixed end date. It runs for as long as the Partner keeps to the promotion plan.",
           "If the Partner stops promoting for 2 months in a row and doesn't resume within 30 days of written notice, the partnership ends.",
           "Either side may also end it with 60 days' written notice.",
-          "After it ends, the Partner keeps their 50% share on every shared subscription active on the end date, for as long as that subscriber keeps renewing without a break. Users who join after the end are not shared.",
+          "After it ends, the Partner keeps receiving their 50% from every shared subscriber who was paying on the end date, for as long as that person stays subscribed. If they cancel, or their subscription runs out and is not renewed, their payments are no longer shared, even if they subscribe again later. People who subscribe for the first time after the end date are not shared.",
           "Within 30 days of the end, Soulware removes the Partner's name, image and voice from the app, or removes the app.",
           "Either side may offer to buy the other's share. The price is agreed at that time."
         ]],
@@ -87,13 +87,13 @@ window.SoulwareTerms = { render: function (target, C) {
           "Ortağa uygulamanın gelir paneline salt okunur erişim verir."
         ]],
         ["2. Ortağın yükümlülükleri", [
-          "<b>Tanıtım (Ortağın temel yükümlülüğü):</b> Ortak, uygulamayı Ortaklık Planı'nda belirtildiği şekilde tanıtır. Paylaşım biçimlerini ve sıklığını Ortak seçer. Taraflar bunları yayından önce kararlaştırır ve üç ayda bir gözden geçirir.",
-          "Her tanıtım paylaşımını platformun ve yerel mevzuatın gerektirdiği şekilde etiketler. Türkiye'de bu, \"Reklam\" veya \"Tanıtım\" ibaresi anlamına gelir.",
           "Uygulama fikrini Soulware ile birlikte şekillendirir ve Ortaklık Planı'nı onaylar.",
+          "<b>Tanıtım (Ortağın temel yükümlülüğü):</b> Ortak, uygulamayı Ortaklık Planı'nda belirtildiği şekilde tanıtır. Paylaşım biçimlerini ve sıklığını Ortak seçer. Taraflar bunları yayından önce kararlaştırır ve her ay gözden geçirir.",
+          "Her tanıtım paylaşımını platformun ve yerel mevzuatın gerektirdiği şekilde etiketler. Türkiye'de bu, \"Reklam\" veya \"Tanıtım\" ibaresi anlamına gelir.",
           "<b>İçerik (uygulama gerektirirse):</b> Plan, Ortağın kendi materyalini (örneğin ders, program veya ses kaydı) gerektiriyorsa, Ortak bunu plandaki tarihlere kadar sağlar."
         ]],
         ["3. Gelir", [
-          "<b>Paylaşılan kullanıcılar:</b> Soulware'in kendi takip edilen kanallarıyla (Soulware'in kendi ücretli reklamları ve diğer ortakların bağlantı veya kodları) getirdiği kullanıcılar dışındaki tüm kullanıcılar. Bu kanalların maliyetini Soulware öder ve bu kanallardan gelen geliri Soulware alır.",
+          "<b>Paylaşılan kullanıcılar:</b> Uygulamanın tüm kullanıcıları paylaşılır; yalnızca iki istisna vardır: (a) Soulware'in tek başına yürüttüğü ve ödediği kendi ücretli reklamlarından gelen kullanıcılar (her reklamın kendi App Store kampanya bağlantısı vardır) ve (b) Soulware aynı uygulamayı başka bir üreticiyle de yürütüyorsa, o üreticinin bağlantısı veya koduyla gelen kullanıcılar (bunlar o üreticiyle paylaşılır). (a)'dan gelen geliri, reklamları kendisi ödediği için Soulware alır; (b)'den gelen gelir o diğer ortaklığa aittir. Diğer herkes Ortak ile yarı yarıya paylaşılır: Ortağın paylaşımlarından, bağlantısından veya kodundan gelenler, App Store aramasıyla bulanlar, tavsiyeyle gelenler ve tarafların yazılı olarak onayladığı ücretli reklamlardan gelenler.",
           "<b>Takip:</b> Her kanal kendi App Store kampanya bağlantısını ve teklif kodunu kullanır. Aylık döküm, geliri kanallara göre gösterir.",
           "<b>Net kâr</b> = Apple ve Google'ın paylaşılan kullanıcılar için Soulware'e ödediği tutar (komisyon, vergi ve iadeler düşüldükten sonra) eksi bu kullanıcılara ait doğrudan işletme giderleri.",
           "<b>Doğrudan işletme giderleri</b> = yalnızca bu uygulamanın yol açtığı giderler: yapay zekâ ve API kullanımı, sunucu ve depolama, yalnızca bu uygulamada kullanılan üçüncü taraf araçlar ve tarafların yazılı olarak onayladığı ücretli reklamlar. Bu giderler, paylaşılan kullanıcılar ile Soulware kanalı kullanıcıları arasında gelir oranında bölünür. Soulware'in maaşları, geliştirme emeği ve genel şirket giderleri asla düşülmez.",
@@ -111,7 +111,7 @@ window.SoulwareTerms = { render: function (target, C) {
           "Ortaklığın sabit bir bitiş tarihi yoktur. Ortak tanıtım planına uyduğu sürece devam eder.",
           "Ortak art arda 2 ay tanıtım yapmaz ve yazılı bildirimden sonraki 30 gün içinde yeniden başlamazsa ortaklık sona erer.",
           "Taraflardan her biri 60 gün önceden yazılı bildirimde bulunarak da ortaklığı sona erdirebilir.",
-          "Ortaklık sona erdikten sonra Ortak, bitiş tarihinde aktif olan her paylaşılan abonelikten, abone kesintisiz yenilemeye devam ettiği sürece %50 payını almaya devam eder. Bitişten sonra katılan kullanıcılar paylaşılmaz.",
+          "Ortaklık sona erdikten sonra Ortak, bitiş tarihinde ödeme yapmakta olan her paylaşılan aboneden, o kişi aboneliğini sürdürdüğü sürece %50 payını almaya devam eder. Abone aboneliğini iptal ederse veya aboneliği yenilenmeden sona ererse, o kişinin ödemeleri artık paylaşılmaz; daha sonra yeniden abone olsa bile. Bitiş tarihinden sonra ilk kez abone olanlar paylaşılmaz.",
           "Soulware, sona ermeden itibaren 30 gün içinde Ortağın adını, görüntüsünü ve sesini uygulamadan kaldırır veya uygulamayı yayından kaldırır.",
           "Taraflardan her biri diğerinin payını satın almayı teklif edebilir. Fiyat o tarihte kararlaştırılır."
         ]],
