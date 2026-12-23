@@ -5,8 +5,10 @@
    Live: on load the page asks the sheet (Apps Script ?action=space&id=) for this partner's current
    step, test page and plan, so moving a partner on the board moves their page. If the sheet can't
    be reached within a few seconds, the values written in the page are used.
-   Step 1 changes by itself once the call is booked (sheet column "call"): booked time in the
-   partner's own time zone, then "thanks, we're preparing your ideas" after it. The draft terms
+   The page is made AFTER the call, when both sides want to go on and Umut says so (23 Dec 2026).
+   It holds everything about the work: what we found in the comments, next steps, test results,
+   plan, terms and signature. Before the call there is no private page: people book at soulware.app/call.
+   If a next call is booked (sheet column "call"), its time shows in the partner's own time zone. The draft terms
    are readable from step 1 on. */
 function bootSpace() {
   var S = window.SPACE || {};
@@ -20,22 +22,18 @@ function bootSpace() {
       contact: "Questions? umut@soulware.app",
       steps: ["Call", "Test", "Sign", "Launch"],
       hello: "Hi {p}, let's build your app together.",
+      why: "Everything about our work is on this page: what we found, the next steps, the test results, our plan and the agreement. It updates as we go.",
       deal: ["50/50 net profit", "No cost to you", "Your name stays yours"],
       tabNow: "Next step", tabResults: "Results", tabAgreement: "Agreement",
-      callTitle: "Book our 20-minute call",
-      callSub: "Pick any time that suits you. You'll get a Google Meet link by email.",
-      callOpen: "Open the calendar in a new tab",
-      qTitle: "Have a minute? Three quick questions (optional)",
-      qSub: "Answer what you like. It helps us bring ideas made for your audience.",
-      qs: ["What do you teach?", "What do your followers ask you most?", "How do you usually share things? (stories, reels, YouTube...)"],
-      qSend: "Send",
-      qNeed: "Answer at least one, or skip it. We'll ask on the call.",
-      qDone: "Thanks, got it.",
       bookedTitle: "Your call is booked",
       bookedSub: "{t} (your time) on Google Meet. The link is in your calendar invite.",
       bookedChange: "Need another time? Email umut@soulware.app.",
       afterTitle: "Thanks for the call",
       afterSub: "We're preparing your app ideas and your test page. You'll hear from Umut within 2–3 days.",
+      nextTitle: "Next steps",
+      next: ["We prepare your app ideas and your test page.", "You share the test link, and your followers tell us what they want.", "If enough people want it, we sign the plan and the terms here and start building."],
+      planTitle: "Our plan so far",
+      needCall: "Need a call?", pickTime: "Pick a time",
       termsEarly: "Read the partnership terms",
       testTitle: "Post this link in your story",
       testSub: "Your followers answer three quick questions. Their answers decide what we build.",
@@ -60,9 +58,9 @@ function bootSpace() {
       launchSub: "We're building your app. Umut will email you previews before launch.",
       signedOn: "Signed on {d}.",
       footer: "Private link. Please don't share it.",
-      insTitle: "What your followers ask you most",
-      insSub: "Gathered from the public comments under your most-watched posts. A small thank-you for reading, whatever you decide.",
-      insFold: "What your followers ask you most",
+      insTitle: "What we found in your followers' comments",
+      insSub: "We read the public comments under your most-watched posts, to see what kind of app could really help your followers.",
+      insFold: "What we found in your followers' comments",
       insBase: "Based on {b}."
     },
     tr: {
@@ -70,22 +68,18 @@ function bootSpace() {
       contact: "Sorularınız için: umut@soulware.app",
       steps: ["Görüşme", "Test", "İmza", "Yayın"],
       hello: "Merhaba {p}, uygulamanızı birlikte geliştirelim.",
+      why: "Birlikte yaptığımız işin tamamı bu sayfada: bulduklarımız, sıradaki adımlar, test sonuçları, planımız ve sözleşme. İş ilerledikçe güncellenir.",
       deal: ["Net kârın %50'si", "Size hiçbir maliyeti yok", "Adınız sizde kalır"],
       tabNow: "Sıradaki adım", tabResults: "Sonuçlar", tabAgreement: "Sözleşme",
-      callTitle: "20 dakikalık görüşmemizi planlayın",
-      callSub: "Size uygun herhangi bir saati seçin. Google Meet bağlantısı e-postanıza gelir.",
-      callOpen: "Takvimi yeni sekmede aç",
-      qTitle: "Bir dakikanız var mı? Üç kısa soru (isteğe bağlı)",
-      qSub: "İstediğinizi yanıtlayın. Kitlenize özel fikirlerle gelmemize yardımcı olur.",
-      qs: ["Ne öğretiyorsunuz?", "Takipçileriniz size en çok ne soruyor?", "Genelde nasıl paylaşım yaparsınız? (hikâye, reels, YouTube...)"],
-      qSend: "Gönder",
-      qNeed: "En az birini yanıtlayın ya da atlayın; görüşmede sorarız.",
-      qDone: "Teşekkürler, aldık.",
       bookedTitle: "Görüşmemiz planlandı",
       bookedSub: "{t} (sizin saatinizle), Google Meet'te. Bağlantı takvim davetinizde.",
       bookedChange: "Başka bir saat mi gerekiyor? umut@soulware.app adresine yazın.",
       afterTitle: "Görüşme için teşekkürler",
       afterSub: "Uygulama fikirlerinizi ve test sayfanızı hazırlıyoruz. Umut 2–3 gün içinde size yazacak.",
+      nextTitle: "Sıradaki adımlar",
+      next: ["Uygulama fikirlerinizi ve test sayfanızı hazırlıyoruz.", "Siz test bağlantısını paylaşıyorsunuz, takipçileriniz ne istediklerini söylüyor.", "İlgi yeterliyse planı ve şartları burada imzalıyoruz, sonra geliştirmeye başlıyoruz."],
+      planTitle: "Şu ana kadarki planımız",
+      needCall: "Görüşmek ister misiniz?", pickTime: "Saat seçin",
       termsEarly: "Ortaklık şartlarını okuyun",
       testTitle: "Bu bağlantıyı hikâyenizde paylaşın",
       testSub: "Takipçileriniz üç kısa soruyu yanıtlıyor. Ne geliştireceğimize onların cevapları karar veriyor.",
@@ -110,9 +104,9 @@ function bootSpace() {
       launchSub: "Uygulamanızı geliştiriyoruz. Umut yayından önce size ön izlemeler gönderecek.",
       signedOn: "{d} tarihinde imzalandı.",
       footer: "Özel bağlantı. Lütfen paylaşmayın.",
-      insTitle: "Takipçilerinizin size en çok sorduğu şeyler",
-      insSub: "En çok izlenen paylaşımlarınızın altındaki herkese açık yorumlardan derledik. Kararınız ne olursa olsun, sizin için küçük bir teşekkür.",
-      insFold: "Takipçilerinizin size en çok sorduğu şeyler",
+      insTitle: "Takipçilerinizin yorumlarında bulduklarımız",
+      insSub: "Nasıl bir uygulamanın takipçilerinize gerçekten yarayacağını anlamak için en çok izlenen paylaşımlarınızın altındaki herkese açık yorumları okuduk.",
+      insFold: "Takipçilerinizin yorumlarında bulduklarımız",
       insBase: "Kaynak: {b}."
     }
   }[lang];
@@ -133,11 +127,14 @@ function bootSpace() {
   $("spFor").textContent = fill(T.privateFor, { p: P });
   $("spContact").textContent = T.contact;
   $("spFooter").textContent = T.footer;
+  // the page exists only after the call, so "Call" is done unless a next call is booked
+  var at = callTime(), callAhead = !!at && Date.now() <= at.getTime() + 30 * 60000;
+  var step = stage === 1 && !callAhead ? 2 : stage;
   $("spTracker").innerHTML = T.steps.map(function (name, i) {
-    var n = i + 1, cls = n < stage ? "is-done" : n === stage ? "is-now" : "";
-    return '<li class="sp-step ' + cls + '"><span class="sp-step__dot">' + (n < stage ? "✓" : n) + '</span><span class="sp-step__name">' + esc(name) + "</span></li>";
+    var n = i + 1, cls = n < step ? "is-done" : n === step ? "is-now" : "";
+    return '<li class="sp-step ' + cls + '"><span class="sp-step__dot">' + (n < step ? "✓" : n) + '</span><span class="sp-step__name">' + esc(name) + "</span></li>";
   }).join("");
-  $("spHello").innerHTML = "<h1>" + esc(fill(T.hello, { p: P })) + '</h1><ul class="sp-deal">' +
+  $("spHello").innerHTML = "<h1>" + esc(fill(T.hello, { p: P })) + '</h1><p class="sp-muted">' + esc(T.why) + '</p><ul class="sp-deal">' +
     T.deal.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul>";
 
   // ---------- tabs: only what's relevant ----------
@@ -155,15 +152,15 @@ function bootSpace() {
 
   // ---------- the one card ----------
   function viewNow() {
-    if (stage === 1) return insights(false) + viewCall();
+    if (stage === 1) return viewAfterCall();
     var ins = insights(true);
-    if (stage === 2) return viewTest() + ins;
+    if (stage === 2) return viewTest() + ins + planSoFar() + termsFold();
     if (stage === 3) return viewSign() + ins;
     return card(T.launchTitle, T.launchSub, "") + ins;
   }
 
-  // the gift: what their followers ask most, from public comments (window.SPACE.insights,
-  // written by tools/new_page.py --insights). First thing on step 1, a fold after that.
+  // what we found in their followers' public comments (window.SPACE.insights,
+  // written by tools/new_page.py --insights). Open on step 1, a fold after that.
   function insights(folded) {
     var I = S.insights;
     if (!I || !I.items || !I.items.length) return "";
@@ -191,33 +188,26 @@ function bootSpace() {
     return '<details class="sp-extra sp-fold sp-terms-early"><summary>' + esc(T.termsEarly) + '</summary><div class="legal__doc" id="spTerms"></div></details>';
   }
 
-  function viewCall() {
-    var at = callTime();
-    if (at && Date.now() > at.getTime() + 30 * 60000) return card(T.afterTitle, T.afterSub, "") + termsFold();
-    var booking = S.bookingUrl
-      ? '<div class="sp-booking"><iframe src="' + esc(S.bookingUrl) + '" title="' + esc(T.callTitle) + '" loading="lazy"></iframe></div>' +
-        '<p class="sp-small"><a href="' + esc(S.bookingUrl.replace("?gv=true", "")) + '" target="_blank" rel="noopener">' + esc(T.callOpen) + "</a></p>"
-      : "";
-    var qs = store.get("intake")
-      ? '<p class="sp-ok">' + esc(T.qDone) + "</p>"
-      : '<div class="sp-form" id="spQForm">' + T.qs.map(function (q, i) {
-          return '<div class="field"><label for="spQ' + i + '">' + esc(q) + '</label><input id="spQ' + i + '" type="text" /></div>';
-        }).join("") +
-        '<button type="button" class="btn btn--primary" id="spQSend">' + esc(T.qSend) + "</button>" +
-        '<p class="sp-status" id="spQStatus" role="status" aria-live="polite"></p></div>';
-    var top = at
+  function viewAfterCall() {
+    var top = callAhead
       ? card(T.bookedTitle, fill(T.bookedSub, { t: when(at) }), '<p class="sp-small">' + esc(T.bookedChange) + "</p>")
-      : card(T.callTitle, T.callSub, booking);
-    return top +
-      '<details class="sp-extra sp-fold"><summary>' + esc(T.qTitle) + '</summary><p class="sp-muted">' + esc(T.qSub) + "</p>" + qs + "</details>" +
-      termsFold();
+      : card(T.afterTitle, T.afterSub, "");
+    var next = '<section class="sp-extra"><h3>' + esc(T.nextTitle) + '</h3><ol class="sp-nextsteps">' +
+      T.next.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol></section>";
+    return top + next + insights(false) + planSoFar() + termsFold();
+  }
+
+  // plan rows already filled on the board, shown before the Sign step
+  function planSoFar() {
+    var t = planTable();
+    return t ? '<section class="sp-extra"><h3>' + esc(T.planTitle) + "</h3>" + t + "</section>" : "";
   }
 
   function viewTest() {
     var url = "https://soulware.app/w/" + S.testSlug + "/?src=story";
     return card(T.testTitle, T.testSub,
       '<div class="sp-link"><code id="spLink">' + esc(url) + '</code><button type="button" class="btn btn--primary" id="spCopy">' + esc(T.copy) + "</button></div>" +
-      '<p class="sp-quote">' + esc(T.storyText) + "</p>") + resultsBlock() + termsFold();
+      '<p class="sp-quote">' + esc(T.storyText) + "</p>") + resultsBlock();
   }
 
   function planTable() {
@@ -290,9 +280,10 @@ function bootSpace() {
     var key = (location.hash || "#now").slice(1);
     var tab = tabs.filter(function (t) { return t.k === key; })[0] || tabs[0];
     [].forEach.call(document.querySelectorAll(".sp-tab"), function (a) { a.classList.toggle("is-on", a.getAttribute("data-tab") === tab.k); });
-    $("spView").innerHTML = tab.view();
+    // small call link at every step; the main button stays the next step
+    $("spView").innerHTML = tab.view() + '<p class="sp-small sp-call">' + esc(T.needCall) + ' <a href="https://soulware.app/call/" target="_blank" rel="noopener">' + esc(T.pickTime) + "</a></p>";
     if ($("spTerms")) window.SoulwareTerms.render($("spTerms"), { lang: lang, partner: P, plan: S.plan, updated: S.termsUpdated, final: S.termsFinal });
-    loadResults(); bindCopy(); bindQuestions(); bindSign();
+    loadResults(); bindCopy(); bindSign();
   }
   window.onhashchange = show;   // (not addEventListener: the page may boot twice, see the loader)
 
@@ -306,19 +297,6 @@ function bootSpace() {
         var r = document.createRange(); r.selectNodeContents($("spLink"));
         var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
       });
-    });
-  }
-
-  function bindQuestions() {
-    var b = $("spQSend"); if (!b) return;
-    b.addEventListener("click", function () {
-      var a = T.qs.map(function (_, i) { return $("spQ" + i).value.trim(); });
-      var st = $("spQStatus");
-      if (!a[0] && !a[1] && !a[2]) { st.textContent = T.qNeed; st.className = "sp-status sp-status--err"; return; }
-      b.disabled = true;
-      post({ action: "intake", space: S.id || "", partner: P, lang: lang, teach: a[0] || "(skipped)", asks: a[1], sharing: a[2] })
-        .then(function () { store.set("intake", "1"); $("spQForm").outerHTML = '<p class="sp-ok">' + esc(T.qDone) + "</p>"; })
-        .catch(function () { b.disabled = false; st.textContent = T.signErr; st.className = "sp-status sp-status--err"; });
     });
   }
 
